@@ -230,6 +230,10 @@ ordinary UCT stays the default. This outcome is separate from the first action
 reference result above. Equal allowances per decision produced different total
 encounter work.
 
+### Exact endgame values
+
+I counted whether an exact solver could check the search at full depth. Of 425 saved states, 6 fit under a cap of 1,000,000 branches, so I did not build the solver. The [counting record](docs/endgame-values.md) keeps every count and states what the pass did not test.
+
 ### Historical encounter benchmark
 
 Recorded fixed budget benchmark (September 6, 2026): search wins 30/30 duels, 30/30 gauntlets and 15/30 boss encounters at 3,000 simulations per decision. Random wins 27, 17 and 8. Greedy wins 11, 11 and 0. These are small samples from one search seed, not a general playing strength guarantee.
