@@ -220,6 +220,13 @@ Where. `engine/simulator.py`, `enemy_act`. `tests/test_enemy_policy_heal.py`.
   would need a new state and action interface inside the search. The project
   makes no claim that the engine works for any game, and the earlier
   game agnostic wording is removed.
+* No exact check of the search against full depth endgame values. Closed on
+  purpose. A [counting pass](endgame-values.md) found that 6 of 425 saved states
+  fit under a cap of 1,000,000 branches, because the damage ranges give every
+  other state a tree that passes the cap within four rounds. Six states cannot
+  give an interval worth reading, so no solver was written. A larger cap and a
+  solver that collapses states are untried, and the second would need a proof
+  that the collapse is exact.
 * The historical encounter benchmark uses the single process engine. Separate
   [process scaling](parallel-scaling-results.md), [same forest](same-forest-results.md)
   and [repeated execution](same-forest-repeatability-results.md) studies now
