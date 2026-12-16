@@ -45,4 +45,4 @@ figure{border:1px solid var(--divider);padding:12px;border-radius:6px}
 
 /* The name and one plain sentence come first, then the header links and the appearance control. */
 .site-head{margin:10px 0 22px}.site-head h1{margin:0 0 14px}.site-head .lead{margin:0}
-nav{justify-content:flex-start;border-top:1px solid var(--divider);padding-top:6px}
+nav{justify-content:flex-start}
