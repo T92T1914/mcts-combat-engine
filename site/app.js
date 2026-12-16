@@ -42,7 +42,7 @@ try {
       $('finding').textContent=a.reward===Math.max(...data.actions.map(row=>row.reward))?a.name+' matches the highest recorded mean reward in this decision.':'A lower ranked action still received simulations so the search could compare it with the alternatives.';
       table(['Action','Mean reward','Visits'],data.actions.map(a=>[a.name,number(a.reward,3),number(a.visits)]),'All available actions in the recorded initial decision.');
     };
-    $('context').textContent=data.conditions+'. '+data.precision+'.';
+    $('context').textContent=data.conditions.replace(/; /g,'. ')+'. '+data.precision+'.';
   } else if(project==='exact-blackjack-solver') {
     $('choice-label').textContent='Inspect a hand';options(data.hands.map(h=>h.cards.join(' + ')+' against dealer '+h.dealer));
     const labels={H:'Hit',S:'Stand',D:'Double'};
