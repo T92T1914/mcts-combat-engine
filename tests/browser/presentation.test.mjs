@@ -100,7 +100,7 @@ async function fonts(page, selector) {
 for (const mode of ['clair','obscur']) test(`${mode} repeated execution report preserves paired values and public downloads`, async t => {
   const page = await fixture(t, {colorScheme:'dark'});
   await ready(page);
-  await page.getByRole('link', {name:'Read the repeated execution report'}).click();
+  await page.getByRole('link', {name:'Read the repeated run report'}).click();
   await page.locator('#appearance:not([disabled])').waitFor();
   await page.locator('#appearance').selectOption(mode);
   const data = JSON.parse(await readFile(path.join(root,'same-forest-repeatability-public-receipts.json'),'utf8'));
@@ -585,19 +585,19 @@ for (const mode of ['clair','obscur']) test(`${mode} accepted evidence routes pr
   assert.equal(await page.getByRole('link',{name:'Run the Python project',exact:true})
     .evaluate(e=>document.activeElement===e),true);
   await page.keyboard.press('Tab');
-  const entry = page.getByRole('link',{name:'Inspect the accepted evidence',exact:true});
+  const entry = page.getByRole('link',{name:'Read the studies',exact:true});
   assert.equal(await entry.evaluate(e=>document.activeElement===e),true);
   await page.keyboard.press('Enter');
   await page.waitForURL(url=>url.hash==='#accepted-evidence');
   assert.equal(new URL(page.url()).hash,'#accepted-evidence');
   const routes = page.locator('#accepted-evidence');
   const links = {
-    'Install the engine and separate companion':'episode-companion.md',
-    'Read the one-round and aggregation guide':'episode-reference.md',
-    'Run the two-round adaptive example':'episode-adaptive-reference.md',
-    'Download the modeled adaptive state':'adaptive-state.json',
-    'Inspect the 8-versus-64 allowance study':'episode-search-allowance.md',
-    'Read the same-work timing study':'request-edge-reuse.md',
+    'Install the engine and companion':'episode-companion.md',
+    'Read the one round guide':'episode-reference.md',
+    'Run the two round example':'episode-adaptive-reference.md',
+    'Download the example state':'adaptive-state.json',
+    'Read the 8 and 64 simulation study':'episode-search-allowance.md',
+    'Read the search time study':'request-edge-reuse.md',
   };
   for (const [label,name] of Object.entries(links)) {
     const link = routes.getByRole('link',{name:label,exact:true});
@@ -620,11 +620,11 @@ for (const mode of ['clair','obscur']) test(`${mode} accepted evidence routes pr
   const fraction = allowance.deciding_gate.relative_reduction;
   const reduction = 100*Number(fraction.numerator)/Number(fraction.denominator);
   assert.ok((await routes.textContent()).includes(reduction.toFixed(2)+'%'));
-  assert.match(await routes.textContent(),/22 improved, 3 worsened and 39 tied/);
-  assert.match(await routes.textContent(),/adverse exploratory E2/);
-  assert.match(await routes.textContent(),/Eight times the declared simulations/);
-  assert.match(await routes.textContent(),/second choice can depend on the complete first-round observation/);
-  assert.match(await routes.textContent(),/do not establish general optimal play or calibrated win odds/);
+  assert.match(await routes.textContent(),/22 improved, 3 got worse and 39 tied/);
+  assert.match(await routes.textContent(),/One exploratory case, called E2, got worse and stays in the record/);
+  assert.match(await routes.textContent(),/Eight times the simulations is a larger budget/);
+  assert.match(await routes.textContent(),/second action allowed can depend on everything seen in the first round/);
+  assert.match(await routes.textContent(),/do not show the best possible play in general, and they are not win probabilities/);
 
   const sourceName = 'request-edge-reuse/results.json';
   const sourceResponse = await page.request.get(base+'/'+sourceName);
@@ -655,15 +655,15 @@ for (const mode of ['clair','obscur']) test(`${mode} accepted evidence routes pr
   });
   assert.deepEqual(receipt.values.conditions.map(c=>[c.condition,String(c.median_baseline_over_candidate),c.relative_search_time.toFixed(2)]),
     expected.map(row=>[row[0]+', horizon '+row[1],row[2],row[3]]));
-  const table = page.getByRole('region',{name:'Same-work relative search timing'});
+  const table = page.getByRole('region',{name:'Relative search time at equal work'});
   assert.deepEqual(await table.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent))),expected);
   const study = page.locator('#request-edge-reuse-study');
   const before = await study.textContent();
-  assert.match(before,/not raw milliseconds or confidence intervals/);
-  assert.match(before,/11\.75% lower search time/);
-  assert.match(before,/one shared Windows host/);
+  assert.match(before,/not raw milliseconds and carry no confidence intervals/);
+  assert.match(before,/about 11\.75% lower/);
+  assert.match(before,/one shared Windows computer/);
   assert.match(before,/two slower pairs remain in the data/);
-  assert.match(before,/do not establish whole-command speed/);
+  assert.match(before,/do not show the speed of a whole command/);
   const visible = page.locator('#request-edge-reuse-figure img:visible');
   assert.equal(await visible.count(),1);
   assert.equal(await visible.getAttribute('src'),`request-edge-reuse-${mode}.png`);
@@ -712,7 +712,7 @@ for (const mode of ['clair','obscur']) test(`${mode} accepted evidence routes pr
   assert.ok(headingLines.every(lines=>lines===1),'Timing labels stay on one readable line inside local scrolling');
   await table.focus();
   await page.keyboard.press('ArrowRight');
-  await page.waitForFunction(()=>document.querySelector('[aria-label="Same-work relative search timing"]').scrollLeft>0);
+  await page.waitForFunction(()=>document.querySelector('[aria-label="Relative search time at equal work"]').scrollLeft>0);
   assert.equal(await table.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
   await capture(page,`${mode}-accepted-evidence-narrow`,'#accepted-evidence');
   await capture(page,`${mode}-search-time-narrow`,'#request-edge-reuse-study');
@@ -725,8 +725,8 @@ for (const mode of ['clair','obscur']) test(`${mode} accepted evidence routes pr
   await noScript.goto(base+'/');
   assert.equal(await noScript.locator('html').getAttribute('data-appearance'), 'obscur');
   assert.equal(await noScript.locator('#accepted-evidence').isVisible(),true);
-  assert.deepEqual(await noScript.getByRole('region',{name:'Same-work relative search timing'}).locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent))),expected);
+  assert.deepEqual(await noScript.getByRole('region',{name:'Relative search time at equal work'}).locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent))),expected);
   assert.equal(await noScript.locator('#request-edge-reuse-figure img:visible').getAttribute('src'),'request-edge-reuse-obscur.png');
-  assert.match(await noScript.locator('#decision-figure').textContent(),/earlier saved decision from source a82e1a6/);
+  assert.match(await noScript.locator('#decision-figure').textContent(),/earlier saved decision/);
   assert.equal(await noScript.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 });

@@ -36,6 +36,7 @@ FILES = {
     "docs/mcts-decision-obscur-wide.png": "decision-obscur-wide.png",
     "docs/mcts-decision-obscur-wide.svg": "decision-obscur-wide.svg",
     "site/index.html": "index.html",
+    "site/record.html": "record.html",
     "site/style.css": "style.css",
     "site/appearance.js": "appearance.js",
     "site/app.js": "app.js",
