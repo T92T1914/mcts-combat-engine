@@ -623,7 +623,7 @@ for (const mode of ['clair','obscur']) test(`${mode} accepted evidence routes pr
   assert.match(await routes.textContent(),/22 improved, 3 got worse and 39 tied/);
   assert.match(await routes.textContent(),/One exploratory case, called E2, got worse and stays in the record/);
   assert.match(await routes.textContent(),/Eight times the simulations is a larger budget/);
-  assert.match(await routes.textContent(),/best second action can depend on everything seen in the first round/);
+  assert.match(await routes.textContent(),/second action allowed can depend on everything seen in the first round/);
   assert.match(await routes.textContent(),/do not show the best possible play in general, and they are not win probabilities/);
 
   const sourceName = 'request-edge-reuse/results.json';
