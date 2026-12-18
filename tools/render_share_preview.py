@@ -62,11 +62,11 @@ def content(config):
         footer = "Exact hit / stand / double. Split values approximate."
     elif kind == "mcts":
         panels = [
-            ["Same forest", "Sequential", "independent roots"],
-            ["Same forest", "Parallel", "independent roots"],
+            ["One after another", "Sequential", "same seeds and work"],
+            ["In process pools", "Parallel", "same seeds and work"],
         ]
-        context = "Fixed seeds and work | Retained execution comparison"
-        footer = "No general speedup or stronger-play claim."
+        context = "The same searches, run two ways | Saved timing comparison"
+        footer = "No general speedup or stronger play claim."
     else:
         panels = [
             ["Source record", "Observation", "what is claimed"],
