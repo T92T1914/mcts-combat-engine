@@ -5,7 +5,7 @@
 ![runtime dependencies: none](https://img.shields.io/badge/runtime%20dependencies-none-brightgreen)
 ![license: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
-I built this to explore how a search chooses an action when the outcome can change. It uses Monte Carlo Tree Search in a small combat simulator, with three encounters and random and greedy policies to compare against. The engine is pure Python and has no runtime dependencies.
+This project explores how a search chooses an action when the outcome can change. It uses Monte Carlo Tree Search in a small combat simulator, with three encounters and random and greedy policies to compare against. The engine is pure Python and has no runtime dependencies.
 
 The engine package runs the model and search. A separate companion handles
 recording, replay, decisions from saved states and inspection. Start with a task:
@@ -59,7 +59,7 @@ not optimality for the full encounter or calibrated win probability. Engine pack
 search defaults and the separate saved episode reader kit remain preserved.
 
 The [Linux managed episode](docs/linux-managed-episode.md) runs one small
-installed recording and replay journey through an already available local Docker
+installed recording and replay through an already available local Docker
 daemon. It checks literal cgroup limits and ownership before admission, retains
 bounded output and supplies distinct passive recovery. Its memory and process
 claims are limited to the owned container. The existing [Windows managed
@@ -232,7 +232,7 @@ encounter work.
 
 ### Exact endgame values
 
-I counted whether an exact solver could check the search at full depth. Of 425 saved states, 6 fit under a cap of 1,000,000 branches, so I did not build the solver. The [counting record](docs/endgame-values.md) keeps every count and states what the pass did not test.
+A counting pass tested whether an exact solver could check the search at full depth. Of 425 saved states, 6 fit under a cap of 1,000,000 branches, so no solver was built. The [counting record](docs/endgame-values.md) keeps every count and states what the pass did not test.
 
 ### Historical encounter benchmark
 
@@ -436,11 +436,11 @@ MIT. See [LICENSE](LICENSE).
 
 ## Questions and contributions
 
-Found a problem or have a useful comparison? [Open an issue](https://github.com/T92T1914/mcts-combat-engine/issues) with a small example I can run. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
+Found a problem or have a useful comparison? [Open an issue](https://github.com/T92T1914/mcts-combat-engine/issues) with a small runnable example. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
 
 ## Engineering skills in this project
 
-I built this to understand how software compares uncertain outcomes under a limited compute budget. The useful part for me is being able to trace a choice back to its samples, its assumptions and the benchmark that tested it.
+The project examines how software compares uncertain outcomes under a limited compute budget. A recorded choice can be traced back to its samples, its assumptions and the benchmark that tested it.
 
 - Search algorithms. Follow selection, expansion and rollout through one implementation. [Inspect the work](engine/mcts.py).
 - Parallel work. Read why work is divided between independent search roots and how results are combined. [Inspect the work](docs/design-decisions.md).
