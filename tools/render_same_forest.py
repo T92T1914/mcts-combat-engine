@@ -477,7 +477,8 @@ def webpage(record):
         '<!doctype html><html lang="en" data-appearance="obscur">'
         '<head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        "<title>Same forest execution | MCTS Combat Engine</title>",
+        "<title>Same forest execution | MCTS Combat Engine | "
+        "Trinidy Farris</title>",
         '<script src="appearance.js"></script>',
         '<link rel="stylesheet" href="appearance.css">',
         '<link rel="stylesheet" href="style.css"></head>'
@@ -485,7 +486,10 @@ def webpage(record):
         '<a class="skip" href="#main">Skip to the report</a><div class="wrap">',
         '<nav aria-label="Project navigation"><a href="index.html">'
         'Decision explorer</a>',
-        '<a href="parallel-scaling.html">Earlier process study</a></nav>',
+        '<a href="parallel-scaling.html">Earlier process study</a>',
+        '<a href="https://github.com/T92T1914/mcts-combat-engine">'
+        'Source on GitHub</a><a href="https://github.com/T92T1914">'
+        "More projects</a></nav>",
         '<div class="appearance-control"><label for="appearance">Appearance</label>',
         '<select id="appearance" disabled><option value="auto">Auto</option>',
         '<option value="clair">Clair</option>'

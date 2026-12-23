@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "content": {
-    "title": "MCTS",
-    "subtitle": "Search and execution controls",
+    "title": "MCTS Combat Engine",
+    "subtitle": "A tree search for a small card combat game",
     "panels": [
       [
-        "Same forest",
+        "One after another",
         "Sequential",
-        "independent roots"
+        "same seeds and work"
       ],
       [
-        "Same forest",
+        "In process pools",
         "Parallel",
-        "independent roots"
+        "same seeds and work"
       ]
     ],
-    "context": "Fixed seeds and work | Retained execution comparison",
-    "footer": "No general speedup or stronger-play claim.",
+    "context": "The same searches, run two ways | Saved timing comparison",
+    "footer": "No general speedup or stronger play claim.",
     "source_sha256": "638f59b3baa778c67a40694dad07d87618deb93eecac23d8326dbaf45f5cb86b"
   },
   "inputs_sha256_lf": {
-    "tools/render_share_preview.py": "659aed220e79634e83c6b465b77bb4aea894f4a20d3a53deb888bfca917254e2",
-    "docs/sharing-card.json": "bdae301d638c5ead8cb58a879f7a7d59740101ac809b01a922d023ba00aac6de",
+    "tools/render_share_preview.py": "f414382ec1479d1c17ae8c25f5975c38326e6f873659a218aa76b94bc3b78639",
+    "docs/sharing-card.json": "c4fd610793a8a1c8c6e4ae14cf08a42b74b5e4017901299c9edff089bdee8679",
     "docs/same-forest-results.md": "638f59b3baa778c67a40694dad07d87618deb93eecac23d8326dbaf45f5cb86b",
     "presentation/tokens.json": "96a3b9d2e35e074069b7a70213327b1f79ca898454c6e64906899e5d59ae0feb",
     "tools/render_decision_figure.py": "94eaf72b4a3c17552cfdef6a32a41121ff1847f36a148878b12d7aeaa7a4b635"
   },
-  "png_sha256": "30cefd4d405644dba3b23b5f64e2726b08a82dd970361a79341f6b53715bd9f0",
+  "png_sha256": "a76ebbcc9c4f2b179f6a574776e35ca838c9c16d0bc6122d83976c3dae6c8152",
   "dimensions": [
     1280,
     640
@@ -76,45 +76,45 @@
   },
   "painted_labels": [
     {
-      "text": "MCTS",
+      "text": "MCTS Combat Engine",
       "face": "Inter-Bold",
       "bounds": [
         68,
         52,
-        259,
-        101
+        751,
+        115
       ],
       "size": 64
     },
     {
-      "text": "Search and execution controls",
+      "text": "A tree search for a small card combat game",
       "face": "Inter-SemiBold",
       "bounds": [
         68,
         136,
-        683,
-        169
+        948,
+        176
       ],
       "size": 42
     },
     {
-      "text": "Fixed seeds and work | Retained execution comparison",
+      "text": "The same searches, run two ways | Saved timing comparison",
       "face": "Inter-Regular",
       "bounds": [
         68,
         208,
-        851,
+        937,
         245
       ],
       "size": 30
     },
     {
-      "text": "Same forest",
+      "text": "One after another",
       "face": "Inter-SemiBold",
       "bounds": [
         94,
         298,
-        280,
+        366,
         323
       ],
       "size": 32
@@ -131,24 +131,24 @@
       "size": 56
     },
     {
-      "text": "independent roots",
+      "text": "same seeds and work",
       "face": "Inter-Regular",
       "bounds": [
         94,
         451,
-        352,
-        481
+        404,
+        473
       ],
       "size": 30
     },
     {
-      "text": "Same forest",
+      "text": "In process pools",
       "face": "Inter-SemiBold",
       "bounds": [
         682,
         298,
-        868,
-        323
+        936,
+        329
       ],
       "size": 32
     },
@@ -164,23 +164,23 @@
       "size": 68
     },
     {
-      "text": "independent roots",
+      "text": "same seeds and work",
       "face": "Inter-Regular",
       "bounds": [
         682,
         451,
-        940,
-        481
+        992,
+        473
       ],
       "size": 30
     },
     {
-      "text": "No general speedup or stronger-play claim.",
+      "text": "No general speedup or stronger play claim.",
       "face": "Inter-Italic",
       "bounds": [
         68,
         548,
-        688,
+        684,
         578
       ],
       "size": 30
