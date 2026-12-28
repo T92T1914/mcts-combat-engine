@@ -21,7 +21,10 @@ Where. `engine/mcts.py` module docstring and `Node`.
 
 ## 2. Stable action identity and state dependent availability
 
-Why. Removing a card changes later list indexes. Reusing that index in another stochastic realization could select a different card, even when the resulting move was legal. Tree edges now identify the original root hand slot. A per simulation slot map resolves the current index. Duplicate card copies remain distinct.
+Why. With two copies of one attack and a Heal in hand, casting the first moves
+the Heal from index 2 to 1. An index stored in one simulation can then pick
+another card in the next, even as a legal move. Tree edges name the original
+root slot, mapped to the current index. The copies stay distinct.
 
 Legal moves are recomputed for each realized state. Newly available edges can expand. Currently unavailable edges cannot be selected and do not receive credit for a substituted pass. The simulator separately validates external inputs as defense in depth.
 
@@ -115,8 +118,7 @@ Their effects occur inside each simulated line. The search can therefore
 sample a counterattack when evaluating an action. This does not guarantee
 that its selected action avoids the penalty.
 
-Where. `engine/rules.py`. The README's demo shows the consequence
-(a trap ranked below passing against a boss that punishes traps).
+Where. `engine/rules.py`, `PunishTraps`.
 
 ## 9. Annotations that a compiled build can use
 
@@ -142,8 +144,8 @@ Why. The engine never reads a file. It consumes plain `Card` and
 through `game/loader.py`, which rejects unknown elements, malformed cards,
 deck references to missing cards, out of range stats, and unknown or
 mistyped boss rule parameters with a message naming the offending entry.
-A content error caught at load time is cheap. The same error surfacing as
-odd behaviour thousands of simulations deep is not.
+A negative trap penalty would heal the player thousands of simulations in,
+so the loader rejects it.
 
 Where. `game/loader.py` docstring and `RULE_REGISTRY`. `tests/test_loader.py`.
 

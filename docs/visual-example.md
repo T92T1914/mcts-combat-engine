@@ -27,8 +27,8 @@ reached. Reward values in the image use the three decimal places printed by
 the demo. Visit counts are exact. The reward axis begins at zero and is not
 a probability axis. No confidence interval is inferred from those visits.
 
-The boss retaliates when a trap is cast. Weakness Mark is therefore ranked
-below passing in this particular state. This is not a universal move ranking.
+A cast trap costs 350 damage. Weakness Mark ranks below Pass, 0.495 to
+0.506. No run isolates why. This is not a universal move ranking.
 The separate [paired benchmark](benchmark-results.md) shows the full scenario
 comparison, including the boss result that decreased by one game after a
 correctness repair.
