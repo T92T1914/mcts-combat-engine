@@ -423,7 +423,7 @@
     "presentation/tokens.json": "96a3b9d2e35e074069b7a70213327b1f79ca898454c6e64906899e5d59ae0feb",
     "tools/render_same_forest_repeatability.py": "586b63c79878168e1cf4a3c2006f3f01b3f645c21809a3dc4aca32a36f6f2694",
     "tools/render_same_forest_repeatability_figure.py": "6cb777dd962f411432a1aa6e1e3f024c2b9cc630c69e72bda1372056d2c37552",
-    "tools/figure_palette.py": "f790af393af32a5f9b84ac3e5e8d0e373d15394bcda7dae89fb339a98ba4e69e"
+    "tools/figure_palette.py": "5ff6a6e1227ba8f748e30ca6c9da72c4e33a0fbd0c0464f8b922f6bb83e248be"
   },
   "outputs_sha256": {
     "docs/same-forest-repeatability-complete-clair.png": "d59d6375d4ac380c93d5c3dc44f9a1a66b1cebb4ac582c35c0f6e6dadc1b2299",

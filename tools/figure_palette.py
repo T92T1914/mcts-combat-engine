@@ -5,6 +5,7 @@ Black, white and gray, from the monochrome tokens of clair-obscur-themes at
 apart. Clair figures and the site keep the roles in presentation/tokens.json.
 """
 
+OBSCUR_REVISION = "4693831b51f2b3fa268d830fd9b977fb70c83e3d"
 OBSCUR = {
     "canvas": "#000000",
     "panel": "#000000",

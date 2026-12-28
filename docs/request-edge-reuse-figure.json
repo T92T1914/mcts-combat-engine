@@ -52,8 +52,8 @@
     "presentation/tokens.json": "96a3b9d2e35e074069b7a70213327b1f79ca898454c6e64906899e5d59ae0feb",
     "tools/presentation.py": "81fc98ae0c4389f62fdc1fca34b92e1a1d8b1ae5b80ee2438f05834947fd2931",
     "tools/render_decision_figure.py": "950c60de63264b455d5f8901c29aaddf55fe32488cd3712a29713249cb4a9809",
-    "tools/render_evidence_figure.py": "21c921849723170ae0361bfc14ab91341f39b8031da813286f7691f37815e5eb",
-    "tools/figure_palette.py": "f790af393af32a5f9b84ac3e5e8d0e373d15394bcda7dae89fb339a98ba4e69e"
+    "tools/render_evidence_figure.py": "f3d7d49cfc19404ed6d05b1b6e2f6953013f365ff96c55dc32df8f1daaae3174",
+    "tools/figure_palette.py": "5ff6a6e1227ba8f748e30ca6c9da72c4e33a0fbd0c0464f8b922f6bb83e248be"
   },
   "editions": {
     "clair": {
@@ -94,6 +94,7 @@
       112
     ],
     "token_revision": "7a57fe750ff50205a17e1d342106a0d3f2777159",
+    "obscur_token_revision": "4693831b51f2b3fa268d830fd9b977fb70c83e3d",
     "theme_roles": {
       "clair": {
         "canvas": "#f8f7f3",

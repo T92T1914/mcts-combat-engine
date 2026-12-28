@@ -24,7 +24,7 @@
     "docs/sharing-card.json": "c4fd610793a8a1c8c6e4ae14cf08a42b74b5e4017901299c9edff089bdee8679",
     "docs/same-forest-results.md": "638f59b3baa778c67a40694dad07d87618deb93eecac23d8326dbaf45f5cb86b",
     "presentation/tokens.json": "96a3b9d2e35e074069b7a70213327b1f79ca898454c6e64906899e5d59ae0feb",
-    "tools/figure_palette.py": "f790af393af32a5f9b84ac3e5e8d0e373d15394bcda7dae89fb339a98ba4e69e",
+    "tools/figure_palette.py": "5ff6a6e1227ba8f748e30ca6c9da72c4e33a0fbd0c0464f8b922f6bb83e248be",
     "tools/render_decision_figure.py": "950c60de63264b455d5f8901c29aaddf55fe32488cd3712a29713249cb4a9809"
   },
   "png_sha256": "b81316443365e740713bcfb132a92699a72f4d06e644d267d1a8f288385e2614",

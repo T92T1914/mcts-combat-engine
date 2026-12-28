@@ -11,11 +11,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 try:
-    from .figure_palette import figure_roles
+    from .figure_palette import OBSCUR_REVISION, figure_roles
     from .presentation import load_tokens
     from .render_decision_figure import FACES, font_files
 except ImportError:
-    from figure_palette import figure_roles
+    from figure_palette import OBSCUR_REVISION, figure_roles
     from render_decision_figure import FACES, font_files
 
     from presentation import load_tokens
@@ -355,6 +355,7 @@ def main():
                 "new_measurement": False, "series_role": "accent",
                 "baseline_role": "warning", "axis": [0, 112],
                 "token_revision": tokens["source"]["revision"],
+                "obscur_token_revision": OBSCUR_REVISION,
                 "theme_roles": {m: figure_roles(tokens, m) for m in editions},
             },
             "typography": {

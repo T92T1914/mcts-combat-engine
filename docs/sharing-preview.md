@@ -14,8 +14,8 @@ python tools/render_share_preview.py --font-dir /path/to/Inter/extras/ttf
 python tools/render_share_preview.py --check
 ```
 
-The adapter reads the maintained source and palette identified in
-[the card specification](sharing-card.json). Its [receipt](sharing-card-receipt.json)
+The adapter reads the source identified in [the card specification](sharing-card.json)
+and takes its colors from `tools/figure_palette.py`. Its [receipt](sharing-card-receipt.json)
 records the content, source identity, font faces and PNG bytes. It does not run
 an experiment. The original report graphics and source evidence remain unchanged.
 

@@ -122,7 +122,7 @@
   "inputs_sha256_lf": {
     "docs/visual-example-data.json": "cd9b5a8cf2f6fe21a46ff8cc9f53b67e99edb494dbd4cc1991a035050d54ed77",
     "presentation/tokens.json": "96a3b9d2e35e074069b7a70213327b1f79ca898454c6e64906899e5d59ae0feb",
-    "tools/figure_palette.py": "f790af393af32a5f9b84ac3e5e8d0e373d15394bcda7dae89fb339a98ba4e69e",
+    "tools/figure_palette.py": "5ff6a6e1227ba8f748e30ca6c9da72c4e33a0fbd0c0464f8b922f6bb83e248be",
     "tools/render_decision_figure.py": "950c60de63264b455d5f8901c29aaddf55fe32488cd3712a29713249cb4a9809"
   },
   "outputs_sha256": {
