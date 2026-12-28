@@ -422,16 +422,17 @@
     "docs/same-forest-repeatability-protocol.json": "aedc86e3107e65a99dbf5c20f33d408a350742df07400f23f45adf25ea16a143",
     "presentation/tokens.json": "96a3b9d2e35e074069b7a70213327b1f79ca898454c6e64906899e5d59ae0feb",
     "tools/render_same_forest_repeatability.py": "586b63c79878168e1cf4a3c2006f3f01b3f645c21809a3dc4aca32a36f6f2694",
-    "tools/render_same_forest_repeatability_figure.py": "a57865ae48cf81b108cfdb8c513b7c2b5d4cfb2e886dace68720c7e61c324f88"
+    "tools/render_same_forest_repeatability_figure.py": "6cb777dd962f411432a1aa6e1e3f024c2b9cc630c69e72bda1372056d2c37552",
+    "tools/figure_palette.py": "f790af393af32a5f9b84ac3e5e8d0e373d15394bcda7dae89fb339a98ba4e69e"
   },
   "outputs_sha256": {
     "docs/same-forest-repeatability-complete-clair.png": "d59d6375d4ac380c93d5c3dc44f9a1a66b1cebb4ac582c35c0f6e6dadc1b2299",
     "docs/same-forest-repeatability-complete-clair.svg": "4291d80c06c360b2c858e3c80122933b9819b19543c56dc9062dcaf1b86e0833",
-    "docs/same-forest-repeatability-complete-obscur.png": "c5975eb227328356d3e726c11de65cb9049faaa82cfd3c7010cbc3514c5f21be",
-    "docs/same-forest-repeatability-complete-obscur.svg": "9eeec805ad35ca2079831208d659e50223af385b2aa25d362d5aea0393cc8769",
+    "docs/same-forest-repeatability-complete-obscur.png": "5040d95e7ab1861a0734f7309d155ee78440efca557d27521fdd01f7e4c58dc1",
+    "docs/same-forest-repeatability-complete-obscur.svg": "187f3364a14febafc4a21bf8d9b8cf08d227e4047a6b6d4422eae81673c77297",
     "docs/same-forest-repeatability-search-clair.png": "4110703bda3d3cf3c47cef6f78e141322ffebd7472e16378e9e272631221c80b",
     "docs/same-forest-repeatability-search-clair.svg": "a01cc090bf1ecd8892778e16a0549ad640f73262d076fb0f6cdd3476ea0c3544",
-    "docs/same-forest-repeatability-search-obscur.png": "fa5bbe5e996b244a1cd4e26218d1813b976a93511a23a966afe7f28b3b394a0d",
-    "docs/same-forest-repeatability-search-obscur.svg": "b689a181a1a84e288f69ad5e571cb26f10c609f07cdc649969a50d02cc02cc37"
+    "docs/same-forest-repeatability-search-obscur.png": "0d35ec94158b985a59f7f6b65ef7df8153864e1f5ae7da7d2bd04e16f15bbb8c",
+    "docs/same-forest-repeatability-search-obscur.svg": "5cbf7014d4572c6b1f6d3ef05c701c9b0df17c3444a0f55bf1b0fb3abe29c092"
   }
 }

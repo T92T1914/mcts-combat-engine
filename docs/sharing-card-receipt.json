@@ -20,13 +20,14 @@
     "source_sha256": "638f59b3baa778c67a40694dad07d87618deb93eecac23d8326dbaf45f5cb86b"
   },
   "inputs_sha256_lf": {
-    "tools/render_share_preview.py": "f414382ec1479d1c17ae8c25f5975c38326e6f873659a218aa76b94bc3b78639",
+    "tools/render_share_preview.py": "4b5ac922a2769e60379ff039558e15de32d5dfcc85eb8f0b9c52446f31883ec6",
     "docs/sharing-card.json": "c4fd610793a8a1c8c6e4ae14cf08a42b74b5e4017901299c9edff089bdee8679",
     "docs/same-forest-results.md": "638f59b3baa778c67a40694dad07d87618deb93eecac23d8326dbaf45f5cb86b",
     "presentation/tokens.json": "96a3b9d2e35e074069b7a70213327b1f79ca898454c6e64906899e5d59ae0feb",
-    "tools/render_decision_figure.py": "94eaf72b4a3c17552cfdef6a32a41121ff1847f36a148878b12d7aeaa7a4b635"
+    "tools/figure_palette.py": "f790af393af32a5f9b84ac3e5e8d0e373d15394bcda7dae89fb339a98ba4e69e",
+    "tools/render_decision_figure.py": "950c60de63264b455d5f8901c29aaddf55fe32488cd3712a29713249cb4a9809"
   },
-  "png_sha256": "a76ebbcc9c4f2b179f6a574776e35ca838c9c16d0bc6122d83976c3dae6c8152",
+  "png_sha256": "b81316443365e740713bcfb132a92699a72f4d06e644d267d1a8f288385e2614",
   "dimensions": [
     1280,
     640

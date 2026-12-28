@@ -63,7 +63,7 @@ the intended Inter glyphs. SVGs outline those same labels, with selectable
 explanations and JSON available here. No font files are distributed or downloaded.
 
 Both editions keep the same zero based reward scale and action identities.
-Spark stays amber, Pass blue and Weakness Mark neutral. Visits remain separate
+Clair keeps Spark amber and Pass blue. Obscur uses no hue. Visits remain separate
 counts, not uncertainty estimates. The site follows its effective Auto, Clair or
 Obscur choice. The README uses Obscur. These notes use light/dark picture sources
 with a Clair fallback. Print uses Clair. The compact layout keeps the figure

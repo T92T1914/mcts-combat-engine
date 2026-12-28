@@ -11,9 +11,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 try:
+    from .figure_palette import figure_roles
     from .presentation import load_tokens
     from .render_decision_figure import FACES, font_files
 except ImportError:
+    from figure_palette import figure_roles
     from render_decision_figure import FACES, font_files
 
     from presentation import load_tokens
@@ -32,6 +34,7 @@ INPUTS = (
     "tools/presentation.py",
     "tools/render_decision_figure.py",
     "tools/render_evidence_figure.py",
+    "tools/figure_palette.py",
 )
 WIDTH, HEIGHT, DPI = 1440, 1000, 120
 SVG = "http://www.w3.org/2000/svg"
@@ -147,7 +150,7 @@ def draw(values, tokens, mode, files, output):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Rectangle
 
-    roles = tokens["themes"][mode]
+    roles = figure_roles(tokens, mode)
     fonts = {
         name: FontProperties(
             fname=str(path),
@@ -235,7 +238,8 @@ def check_outputs():
         or set(record["editions"]) != {"clair", "obscur"}
     ):
         raise ValueError("Retained figure source, values or renderer changed")
-    themes = load_tokens()["themes"]
+    tokens = load_tokens()
+    themes = {mode: figure_roles(tokens, mode) for mode in ("clair", "obscur")}
     if (
         record["rendering"]["theme_roles"] != themes
         or record["rendering"]["new_measurement"] is not False
@@ -351,7 +355,7 @@ def main():
                 "new_measurement": False, "series_role": "accent",
                 "baseline_role": "warning", "axis": [0, 112],
                 "token_revision": tokens["source"]["revision"],
-                "theme_roles": {mode: tokens["themes"][mode] for mode in editions},
+                "theme_roles": {m: figure_roles(tokens, m) for m in editions},
             },
             "typography": {
                 "source": "Six official static Inter faces supplied by --font-dir",

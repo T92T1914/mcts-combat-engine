@@ -6,10 +6,20 @@ import json
 import tempfile
 from pathlib import Path
 
+try:
+    from .figure_palette import figure_roles
+except ImportError:
+    from figure_palette import figure_roles
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = "docs/visual-example-data.json"
 MANIFEST = "docs/mcts-decision-figure.json"
-INPUTS = (DATA, "presentation/tokens.json", "tools/render_decision_figure.py")
+INPUTS = (
+    DATA,
+    "presentation/tokens.json",
+    "tools/figure_palette.py",
+    "tools/render_decision_figure.py",
+)
 FACES = {
     "Regular": (400, False),
     "SemiBold": (600, False),
@@ -99,7 +109,7 @@ def draw(data, tokens, mode, files, output, wide=False):
     from matplotlib.font_manager import FontProperties
     from matplotlib.patches import Rectangle
 
-    roles = tokens["themes"][mode]
+    roles = figure_roles(tokens, mode)
     fonts = {name: FontProperties(fname=str(path)) for name, path in files.items()}
     with rc_context({"svg.fonttype": "path", "svg.hashsalt": "mcts-decision-v1"}):
         fig = Figure(
@@ -160,7 +170,7 @@ def draw(data, tokens, mode, files, output, wide=False):
             label(
                 0.055,
                 0.235,
-                "Trap retaliation puts Weakness Mark below passing in this state.",
+                "Weakness Mark ranks below Pass in this state.",
                 13,
             )
             label(
@@ -210,7 +220,7 @@ def draw(data, tokens, mode, files, output, wide=False):
             label(
                 0.075,
                 0.18,
-                "Trap retaliation puts Weakness Mark\nbelow passing in this state.",
+                "Weakness Mark ranks below Pass\nin this state.",
                 12.5,
             )
             label(
