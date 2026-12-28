@@ -82,7 +82,7 @@ class DecisionFigureTests(unittest.TestCase):
                 style = root.find(f".//s:g[@id='reward-{index}']/s:path", NS).get(
                     "style"
                 )
-                color = tokens["themes"][mode][figure.ACTIONS[row["name"]]]
+                color = figure.figure_roles(tokens, mode)[figure.ACTIONS[row["name"]]]
                 self.assertIn(f"fill: {color}", style)
         for root in roots:
             metadata = json.loads(root.find(".//dc:description", NS).text)

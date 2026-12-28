@@ -11,6 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+from tools.figure_palette import figure_roles  # noqa: E402
+
 CONFIG_PATH = ROOT / "docs/sharing-card.json"
 RECEIPT = ROOT / "docs/sharing-card-receipt.json"
 
@@ -87,8 +90,8 @@ def content(config):
 def roles(config):
     text = (ROOT / config["tokens"]).read_text(encoding="utf-8")
     if config["kind"] != "atlas":
-        palette = json.loads(text)["themes"]["obscur"]
-        return palette
+        palette = figure_roles(json.loads(text), "obscur")
+        return dict(palette, panel=palette["control"], divider=palette["border"])
     values = dict(re.findall(r"--([a-z-]+):(#(?:[a-f0-9]{6}));", text.split("}", 1)[0]))
     return dict(
         canvas=values["bg"],
@@ -137,6 +140,7 @@ def inputs(config):
         "docs/sharing-card.json",
         config["source"],
         config["tokens"],
+        "tools/figure_palette.py",
     ]
     if config["helper"]:
         names.append("tools/" + config["helper"] + ".py")

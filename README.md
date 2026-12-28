@@ -5,7 +5,7 @@
 ![runtime dependencies: none](https://img.shields.io/badge/runtime%20dependencies-none-brightgreen)
 ![license: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
-This project explores how a search chooses an action when the outcome can change. It uses Monte Carlo Tree Search in a small combat simulator, with three encounters and random and greedy policies to compare against. The engine is pure Python and has no runtime dependencies.
+This project is a Monte Carlo Tree Search that picks actions in a small combat simulator, where a card can miss and damage is rolled. It has three encounters and random and greedy policies to compare against. The engine is pure Python and has no runtime dependencies.
 
 The engine package runs the model and search. A separate companion handles
 recording, replay, decisions from saved states and inspection. Start with a task:
@@ -167,7 +167,7 @@ computational comparison and was committed before its outcomes were collected.
 The README uses Obscur. A [Clair edition](docs/mcts-decision-clair.png) is also
 available, and the browser inspector keeps its Auto, Clair and Obscur choices.
 
-The search ranks three actions after 10,000 simulations. Its shaped reward describes this decision and is not a win probability. The example and its reproduction command are below.
+In the boss encounter at seed 7, Spark on Frost Tyrant took 5,724 of 10,000 simulations and Pass took 2,445. Their mean shaped rewards were 0.532 and 0.506.
 [Reproduce and inspect the values](docs/visual-example.md).
 
 The seeded 10,000 simulation boss demo produces:
@@ -181,7 +181,7 @@ Weakness Mark -> Frost Tyrant      0.495     1,831
 Recommended: Spark -> Frost Tyrant
 ```
 
-The reward is a mean shaped value, not a calibrated win probability. The compatibility field `RankedAction.win_rate` retains its original name. The boss punishes traps, and the search ranks Weakness Mark below passing in this decision. Timing depends on the machine and its load. The seeded visit counts do not, provided the safety time cap is not reached.
+The reward is a mean shaped value, not a calibrated win probability. The compatibility field `RankedAction.win_rate` retains its original name. A cast trap draws 350 damage from the boss. In this decision the search ranks the trap Weakness Mark at 0.495, below passing. Timing depends on the machine and its load. The seeded visit counts do not, provided the safety time cap is not reached.
 
 ## Results
 
@@ -439,8 +439,6 @@ MIT. See [LICENSE](LICENSE).
 Found a problem or have a useful comparison? [Open an issue](https://github.com/T92T1914/mcts-combat-engine/issues) with a small runnable example. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
 
 ## Engineering skills in this project
-
-The project examines how software compares uncertain outcomes under a limited compute budget. A recorded choice can be traced back to its samples, its assumptions and the benchmark that tested it.
 
 - Search algorithms. Follow selection, expansion and rollout through one implementation. [Inspect the work](engine/mcts.py).
 - Parallel work. Read why work is divided between independent search roots and how results are combined. [Inspect the work](docs/design-decisions.md).

@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.figure_palette import figure_roles  # noqa: E402
 from tools.presentation import load_tokens  # noqa: E402
 from tools.render_decision_figure import font_files  # noqa: E402
 from tools.render_same_forest_repeatability import DATA  # noqa: E402
@@ -25,6 +26,7 @@ INPUTS = (
     "presentation/tokens.json",
     "tools/render_same_forest_repeatability.py",
     "tools/render_same_forest_repeatability_figure.py",
+    "tools/figure_palette.py",
 )
 
 
@@ -78,7 +80,7 @@ def draw(summary, tokens, mode, metric, files, output):
     from matplotlib.figure import Figure
     from matplotlib.font_manager import FontProperties
 
-    roles = tokens["themes"][mode]
+    roles = figure_roles(tokens, mode)
     fonts = {name: FontProperties(fname=str(path)) for name, path in files.items()}
     rows = [row for row in summary if row["metric"] == metric]
     if any(
@@ -155,6 +157,9 @@ def draw(summary, tokens, mode, metric, files, output):
                     xerr=[[value - low], [high - value]],
                     fmt=marker,
                     color=roles[role],
+                    markerfacecolor=roles["canvas"]
+                    if (mode, phase) == ("obscur", "warm")
+                    else roles[role],
                     capsize=3.0,
                     markersize=4.5,
                     linewidth=1.5,
